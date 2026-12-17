@@ -1,6 +1,6 @@
 import '../App.css';
 
-const Cart = ({ cart }) => {
+const Cart = ({ cart , removeFromCart }) => {
     return (
         <div>
             <h1 className='apptitle'> Your Shopping Cart</h1>
@@ -13,7 +13,7 @@ const Cart = ({ cart }) => {
                         <p className='cartitemprice'>Price : ${item.price} / lb /each</p>
                         <p className='cartitemquantity'>Quantity : {item.quantity}</p>
                         <p className='cartitemtotal'>Total: ${ (item.price * item.quantity).toFixed(2) }</p>
-                        <button className='removebtn'>Remove</button>
+                        <button onclick={() => removeFromCart(item.id)} className='removebtn'>Remove</button>
                     </div>
                 ))}
 

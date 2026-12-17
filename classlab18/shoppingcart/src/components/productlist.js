@@ -10,7 +10,7 @@ const products = [
     {id:3, name:"Orange", price:3, was: 5.0, image: orange}
 ]
 
-const Productlist = ()=>{
+const Productlist = ({ addToCart }) => {
     return(
         <>
             <h2 className='producttitle'>Products</h2>
@@ -18,14 +18,22 @@ const Productlist = ()=>{
                 {
                     products.map((product)=>{
                     return(
-                        <div key={product.id} className='card'>
+                        <article key={product.id} className='card'>
                             <img src={product.image} alt={product.name} />
-                            <p className='productname'>{product.name}
-                            <s>${product.was}/lb</s>
-                            <span>${product.price}</span> / lb
+                            <h3 className='productname'>{product.name}</h3>
+                            <p className='productprice'>
+                                <s>${product.was.toFixed(2)}</s>
+                                <span>${product.price.toFixed(2)} / lb</span>
                             </p>
-                            <button className='btn_addcard' onClick={()=>{addToCart(product)}}>Add to Cart</button>
-                        </div>
+                            <button
+                                type='button'
+                                className='btn_addcard'
+                                onClick={() => addToCart(product)}
+                                aria-label={`Add ${product.name} to cart`}
+                            >
+                                Add to Cart
+                            </button>
+                        </article>
                       )
                     })
                 }

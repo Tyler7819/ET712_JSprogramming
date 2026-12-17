@@ -32,7 +32,7 @@ function App() {
     <div className="App">
       <h1 className='apptitle'>Welcome to Tyler Willis's Market</h1>
       <Productlist addToCart={addToCart} />
-      <Cart cart={cart} />
+      <Cart cart={cart} removeFromCart={removeFromCart} />
     </div>
   );
 }

@@ -1,0 +1,410 @@
+:root {
+  --primary: #6a1b9a;
+  --black: #111111;
+  --white: #ffffff;
+  --gray: #f2f2f2;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--gray);
+  color: var(--black);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--black);
+}
+
+.logo {
+  color: var(--white);
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.page {
+  padding: 2rem;
+}
+
+.page h1 {
+  color: var(--primary);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 4px;
+}
+
+.card h3 {
+  margin: 0;
+}
+
+.card .author {
+  margin: 0;
+  color: #666;
+}
+
+.card .price {
+  margin: 0;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.card button {
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  padding: 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: var(--black);
+}
+
+.card {
+  cursor: pointer;
+}
+
+.card-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  cursor: default;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  position: relative;
+  background: var(--white);
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.modal h2 {
+  color: var(--primary);
+  margin-top: 0;
+}
+
+.modal img {
+  width: 60%;
+  border-radius: 4px;
+}
+
+.modal-author {
+  color: #666;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--black);
+}
+
+.modal-close:hover {
+  color: var(--primary);
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--white);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.cart-item img {
+  width: 60px;
+  border-radius: 4px;
+}
+
+.cart-info {
+  flex: 1;
+}
+
+.cart-info h3,
+.cart-info p {
+  margin: 0.2rem 0;
+}
+
+.line-total {
+  font-weight: bold;
+  min-width: 70px;
+  text-align: right;
+}
+
+.cart-item button {
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  padding: 0.5rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cart-item button:hover {
+  background: var(--primary);
+}
+
+.cart-summary {
+  margin-top: 2rem;
+  margin-left: auto;
+  max-width: 320px;
+  background: var(--white);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.cart-summary p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.5rem 0;
+}
+
+.cart-summary .total {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--primary);
+  border-top: 1px solid #ccc;
+  padding-top: 0.5rem;
+}
+
+.slideshow {
+  position: relative;
+  max-width: 100%;
+  background: var(--black);
+}
+
+.slideshow img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--white);
+  border: none;
+  font-size: 1.5rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+.slide-btn:hover {
+  background: var(--primary);
+}
+
+.slide-prev {
+  left: 0;
+}
+
+.slide-next {
+  right: 0;
+}
+
+.slide-dots {
+  position: absolute;
+  bottom: 0.75rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: var(--white);
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.category-card {
+  display: block;
+  background: var(--white);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: var(--black);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  border-top: 4px solid var(--primary);
+}
+
+.category-card h2 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.category-card span {
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.category-card:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* ---------- Breakpoint 1: tablets / small laptops ---------- */
+@media (max-width: 1024px) {
+  .card-grid,
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page {
+    padding: 1.5rem;
+  }
+}
+
+/* ---------- Breakpoint 2: tablets in portrait ---------- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-item {
+    flex-wrap: wrap;
+  }
+
+  .cart-info {
+    min-width: 150px;
+  }
+
+  .cart-summary {
+    max-width: 100%;
+  }
+
+  .slide-btn {
+    font-size: 1.2rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+/* ---------- Breakpoint 3: phones ---------- */
+@media (max-width: 480px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page {
+    padding: 1rem;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  .modal {
+    padding: 1.25rem;
+  }
+
+  .modal img {
+    width: 80%;
+  }
+
+  .cart-item img {
+    width: 50px;
+  }
+
+  .slide-btn {
+    font-size: 1rem;
+    padding: 0.4rem 0.6rem;
+  }
+}

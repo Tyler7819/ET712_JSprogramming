@@ -59,26 +59,32 @@
 }
 
 .productname {
-  display: flex;
   width: 100%;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 8px;
-  margin: 0 0 18px;
+  margin: 0 0 10px;
   font-size: 1.35rem;
   font-weight: 700;
 }
 
-.productname s {
+.productprice {
+  display: flex;
+  min-height: 30px;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  color: #5d6b61;
+}
+
+.productprice s {
   color: #8c9990;
   font-size: 0.88rem;
   font-weight: 500;
 }
 
-.productname span {
+.productprice span {
   color: #d44732;
   font-size: 1.25rem;
+  font-weight: 800;
 }
 
 .btn_addcard {

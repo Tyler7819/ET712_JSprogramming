@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 
+// One shared tax constant keeps the calculation and label consistent.
 const TAX_RATE = 0.0816; // New York sales tax
 
 function Cart({ cart, onUpdateQuantity, onRemove }) {
+  // STEP 1: reduce totals the cart in a single pass instead of mutating it.
   const subtotal = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -11,6 +13,7 @@ function Cart({ cart, onUpdateQuantity, onRemove }) {
   const total = subtotal + tax;
 
   if (cart.length === 0) {
+    // STEP 2: An empty cart gets a separate friendly page and shopping link.
     return (
       <div className="page">
         <h1>Your Cart</h1>
@@ -25,6 +28,7 @@ function Cart({ cart, onUpdateQuantity, onRemove }) {
       <h1>Your Cart</h1>
 
       <div className="cart-items">
+        {/* STEP 3: map creates one cart row for every item in the cart array. */}
         {cart.map((item) => (
           <div className="cart-item" key={item.id}>
             <img src={item.image} alt={item.title} />
@@ -50,6 +54,7 @@ function Cart({ cart, onUpdateQuantity, onRemove }) {
       </div>
 
       <div className="cart-summary">
+        {/* STEP 4: Calculate and display all final money values with two decimals. */}
         <p>Subtotal: <span>${subtotal.toFixed(2)}</span></p>
         <p>NY Sales Tax (8.16%): <span>${tax.toFixed(2)}</span></p>
         <p className="total">Total: <span>${total.toFixed(2)}</span></p>

@@ -1,6 +1,8 @@
 function ModalWindow({ book, onClose }) {
   return (
+    // The overlay covers the screen and acts as the modal close area.
     <div className="modal-overlay" onClick={onClose}>
+      {/* Stop propagation so a click inside the modal does not close it. */}
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose}>
           &times;

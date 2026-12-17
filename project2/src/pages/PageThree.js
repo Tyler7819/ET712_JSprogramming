@@ -1,12 +1,13 @@
 import Card from '../components/card';
-import { fiction } from '../data/products';
+import { fantasy } from '../data/products';
 
 function PageThree({ onAddToCart }) {
   return (
     <div className="page">
-      <h1>Fiction</h1>
+      <h1>Fantasy</h1>
       <div className="card-grid">
-        {fiction.map((book) => (
+        {/* The page passes cart behavior down to each Card through props. */}
+        {fantasy.map((book) => (
           <Card key={book.id} book={book} onAddToCart={onAddToCart} />
         ))}
       </div>

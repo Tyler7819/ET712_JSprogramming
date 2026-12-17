@@ -6,6 +6,7 @@ function PageOne({ onAddToCart }) {
     <div className="page">
       <h1>Fiction</h1>
       <div className="card-grid">
+        {/* map renders one Card component for every product in the category array. */}
         {fiction.map((book) => (
           <Card key={book.id} book={book} onAddToCart={onAddToCart} />
         ))}
